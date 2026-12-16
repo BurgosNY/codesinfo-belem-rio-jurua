@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#142921">
+<meta name="description" content="Uma viagem cartográfica pelo Juruá, das cabeceiras peruanas ao encontro com o Solimões.">
+<title>Juruá: um rio que faz caminho</title>
+<link rel="stylesheet" href="style.css"><script defer src="map-data.js"></script><script defer src="story.js"></script>
+</head>
+<body>
+<a class="skip" href="#rota">Pular para o mapa</a>
+<header class="mast"><a href="#topo" class="wordmark">JURUÁ<span>.</span></a><nav aria-label="Seções"><a href="#rota">O percurso</a><a href="#cidades">As cidades</a><a href="#fontes">Fontes</a></nav></header>
+<main id="topo">
+<section class="hero" aria-labelledby="titulo">
+  <div class="hero-text"><p class="kicker">Amazônia ocidental <span> / </span> reportagem cartográfica</p><h1 id="titulo">Juruá<span>.</span></h1><p class="hero-sub">Um rio que faz caminho</p><p class="dek">Da nascente peruana ao Solimões, siga as curvas que ligam cidades, revelam praias e deixam lagos para trás.</p><a class="primary" href="#rota">Seguir o rio <span aria-hidden="true">↓</span></a></div>
+  <p class="hero-credit">Juruá perto de Eirunepé (AM), em 2019 <span>·</span> NASA Earth Observatory / USGS</p>
+</section>
+<section class="intro" aria-labelledby="abertura">
+ <div><p class="kicker">O tamanho das curvas</p><h2 id="abertura">A foz está a cerca de mil quilômetros da nascente. Pelo rio, são mais de três mil.</h2></div>
+ <figure class="comparison" aria-label="Comparação entre distância em linha reta e comprimento do canal">
+   <div class="bar-row"><span>Em linha reta</span><strong id="km-reta">≈ 1.100 km</strong><div class="bar-track"><i id="straight-bar"></i></div></div>
+   <div class="bar-row"><span>Pelo canal mapeado</span><strong id="km-rio">≈ 3.200 km</strong><div class="bar-track"><i class="long"></i></div></div>
+   <figcaption>Medidas aproximadas sobre o traçado do OpenStreetMap. Não são distâncias de navegação.</figcaption>
+ </figure>
+</section>
+<div class="voyage" id="rota">
+ <aside class="atlas" aria-label="Mapa do rio Juruá">
+  <div class="atlas-head"><div><p class="kicker">Da nascente à foz</p><h2 id="map-title">Rio inteiro</h2></div><button id="overview" type="button" aria-pressed="false">Ver rio inteiro</button></div>
+  <div class="map-wrap">
+  <svg id="map" viewBox="0 0 900 710" role="group" aria-label="Mapa explorável do Juruá, com lugares clicáveis">
+   <defs><pattern id="paper-grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M 36 0 L 0 0 0 36" fill="none" stroke="#6b9a83" stroke-opacity=".14" stroke-width="1"/></pattern></defs>
+   <rect width="900" height="710" class="map-paper"/>
+   <g id="geo"><g id="land"></g><g id="water"></g><g id="course"></g></g>
+   <rect width="900" height="710" fill="url(#paper-grid)" pointer-events="none"/>
+   <g id="region-names" pointer-events="none"></g><g id="city-pins"></g>
+   <g class="compass" transform="translate(850 55)" aria-hidden="true"><text text-anchor="middle" y="-14">N</text><path d="M0 0 -7 19 0 14 7 19Z"/></g>
+   <g id="scale" transform="translate(25 678)" aria-hidden="true"><path d="M0 -6v6h100v-6"/><text x="0" y="-12">100 km</text></g>
+  </svg>
+  <div class="place-info" id="place-info" hidden><button type="button" id="close-place" aria-label="Fechar ficha do lugar">×</button><p class="kicker" id="place-type"></p><strong id="place-name"></strong><p id="place-text"></p><a href="#cidades" id="place-link">Ver na lista</a></div>
+  </div>
+  <div class="atlas-foot"><div class="legend"><span><i></i> Juruá</span><span><b></b> Sede ou referência</span></div><a href="#fontes">Créditos do mapa</a></div>
+  <nav class="chapter-nav" aria-label="Trechos do Juruá">
+   <a href="#peru" aria-label="1. Peru">01</a><a href="#alto" aria-label="2. Alto Juruá">02</a><a href="#cruzeiro" aria-label="3. Cruzeiro do Sul">03</a><a href="#eirunepe" aria-label="4. Oeste do Amazonas">04</a><a href="#medio" aria-label="5. Médio Juruá">05</a><a href="#foz" aria-label="6. Baixo Juruá e foz">06</a>
+  </nav>
+ </aside>
+ <article class="steps" aria-label="Percurso do Juruá">
+   <section class="step" id="peru" data-step="1"><p class="chapter-mark"><b>01</b> Peru <span>·</span> Ucayali</p><h2>Antes do Acre, o Yuruá</h2><p>O rio nasce nas terras altas do leste do Peru. Do lado peruano, é conhecido como <em>Yuruá</em>. Em Ucayali, passa por Breu, sede de um distrito de fronteira, antes de chegar ao Brasil pela região da foz do rio Breu.</p><p>Num relatório sobre uma obra em Breu, a própria controladoria peruana registra o uso de frete fluvial para levar materiais de construção. A ligação pelo rio começa antes da divisa.</p><a class="source" href="https://www.gob.pe/institucion/contraloria/noticias/791362-contraloria-alerta-suspension-irregular-de-construccion-de-centro-de-salud-de-yurua">Contraloría do Peru</a></section>
+   <section class="step" id="alto" data-step="2"><p class="chapter-mark"><b>02</b> Acre <span>·</span> Alto Juruá</p><h2>O rio como estrada</h2><p>Em <strong>Marechal Thaumaturgo</strong>, a sede fica junto à foz do Amônia. A jusante, o Juruá passa por <strong>Porto Walter</strong>. Para chegar de Cruzeiro do Sul a Marechal Thaumaturgo, o ICMBio descreve o Juruá como a principal via fluvial de acesso.</p><p>A estrada tem suas estações. A tabela do governo do Acre distingue os tipos de embarcação e a navegabilidade conforme o nível da água. Uma linha no mapa não diz o que consegue passar em cada época.</p><a class="source" href="https://sead.ac.gov.br/tabela-71-trechos-navegaveis-dos-rios/">Governo do Acre · trechos navegáveis</a></section>
+   <section class="step" id="cruzeiro" data-step="3"><p class="chapter-mark"><b>03</b> Acre e Amazonas <span>·</span> Vale do Juruá</p><h2>A farinha leva o nome do vale</h2><p>Depois de <strong>Rodrigues Alves</strong>, as curvas chegam a <strong>Cruzeiro do Sul</strong>. Do outro lado da divisa estadual, a próxima sede destacada é <strong>Guajará</strong>, já no Amazonas.</p><p>A farinha de mandioca conhecida como Cruzeiro do Sul tem indicação de procedência. Apesar do nome, a área reconhecida pelo INPI cobre cinco municípios acreanos. <strong>Mâncio Lima</strong> está nessa área, mas não entra na lista de sedes do canal principal por causa disso.</p><a class="source" href="https://www.gov.br/inpi/pt-br/servicos/indicacoes-geograficas/arquivos/certificados-de-ig/br402015000002-9-cruzeiro-do-sul-certificado.pdf">INPI · certificado da farinha</a></section>
+   <section class="step" id="eirunepe" data-step="4"><p class="chapter-mark"><b>04</b> Amazonas <span>·</span> Ipixuna, Eirunepé e Itamarati</p><h2>Quando uma curva vira lago</h2><p>Entre <strong>Ipixuna</strong>, <strong>Eirunepé</strong> e <strong>Itamarati</strong>, o canal muda de direção repetidamente. A foto de satélite de Eirunepé mostra curvas completas, lagos em ferradura e o rio Eiru chegando ao Juruá.</p><p>Um lago em ferradura pode se formar quando o rio abre um atalho entre as pontas de uma curva. O antigo caminho fica isolado. A planície pouco inclinada e a carga de sedimentos ajudam a explicar por que esses desenhos se repetem.</p>
+   <figure class="detail"><img src="jurua-detail.webp" width="1100" height="734" loading="lazy" alt="Vista de satélite de Eirunepé com o canal claro do Juruá, o rio Eiru e lagos escuros em ferradura."><figcaption>Landsat 8, 27 mai. 2019. Lauren Dauphin / NASA Earth Observatory, com dados do USGS.</figcaption></figure><a class="source" href="https://science.nasa.gov/earth/earth-observatory/the-many-meanders-of-the-jurua-145819/">NASA Earth Observatory</a></section>
+   <section class="step" id="medio" data-step="5"><p class="chapter-mark"><b>05</b> Amazonas <span>·</span> Médio Juruá</p><h2>Na vazante, a praia vira berçário</h2><p><strong>Carauari</strong> é referência urbana do Médio Juruá. O centro fica afastado do eixo do canal mapeado, por isso o ponto da sede aparece separado da linha do rio. O município abriga a Reserva Extrativista do Médio Juruá e a Reserva de Desenvolvimento Sustentável Uacari.</p><p>Nas praias que aparecem quando a água baixa, moradores monitoram áreas de desova das tartarugas, conhecidas como <em>tabuleiros</em>. Nos lagos, acordos comunitários organizam a pesca e o manejo do pirarucu. A proteção acompanha o calendário das águas.</p><a class="source" href="https://www.gov.br/icmbio/pt-br/assuntos/monitoramento/conteudo/livros/Tofolietal2023MPBST1experienciasresultadoseaprendizadosparaconservaodabiodiversidadeAmazonica_compressed1.pdf#page=105">ICMBio · manejo na bacia do Juruá</a></section>
+   <section class="step" id="foz" data-step="6"><p class="chapter-mark"><b>06</b> Amazonas <span>·</span> Baixo Juruá</p><h2>Onde o Juruá se torna Solimões</h2><p>O rio passa pela cidade de <strong>Juruá</strong>, que tem o mesmo nome, e segue até desembocar no <strong>Solimões</strong>. <strong>Fonte Boa</strong> ajuda a localizar a região da foz, mas sua sede fica no sistema do Solimões, não no canal principal do Juruá.</p><p>A Reserva Extrativista do Baixo Juruá conserva ambientes que voltam a se conectar durante as cheias. Na seca, o caminho da água até os lagos pode se interromper temporariamente. O rio que aparece como uma linha no mapa funciona, na prática, como uma rede.</p><a class="source" href="https://www.gov.br/icmbio/pt-br/assuntos/unidade-de-conservacao/unidades-de-biomas/amazonia/lista-de-ucs/resex-do-baixo-jurua/resex-do-baixo-jurua/">ICMBio · Reserva Extrativista do Baixo Juruá</a></section>
+ </article>
+</div>
+<section class="directory" id="cidades">
+ <div class="section-head"><p class="kicker">Um índice para voltar ao mapa</p><h2>As cidades, na ordem do rio</h2><p>Sedes selecionadas do corredor fluvial, da montante à jusante. Breu é uma sede distrital no Peru. Fonte Boa é uma referência da região da foz, não uma cidade no canal do Juruá.</p></div>
+ <div class="directory-list" id="places"><noscript>Na ordem: Breu, Marechal Thaumaturgo, Porto Walter, Rodrigues Alves, Cruzeiro do Sul, Guajará, Ipixuna, Eirunepé, Itamarati, Carauari e Juruá. Fonte Boa é referência da região da foz.</noscript></div>
+</section>
+<section class="method" id="fontes">
+ <div class="section-head"><p class="kicker">Fontes e metodologia</p><h2>Como o mapa foi feito</h2></div>
+ <div class="method-copy"><p>O eixo do rio usa os segmentos do canal principal da <a href="https://www.openstreetmap.org/relation/278851">relação 278851 do OpenStreetMap</a>, encadeados da cabeceira cartografada até o Solimões. Os pontos das cidades representam centros das sedes, e não portos ou limites municipais. Os marcos em quilômetros foram arredondados a partir do ponto mais próximo no eixo. No caso de Carauari, é uma referência aproximada do trecho, não o percurso até a cidade.</p><p>Comprimentos calculados com a distância de grande círculo entre os vértices do eixo, antes da simplificação cartográfica. Diferentes escalas, canais e cabeceiras produzem estimativas distintas. Limites e rios de referência: <a href="https://github.com/nvkelso/natural-earth-vector/blob/master/LICENSE.md">Natural Earth</a>. Dados do rio e das sedes: <a href="https://www.openstreetmap.org/copyright">© colaboradores do OpenStreetMap</a>, ODbL. O mapa é editorial e não serve à navegação.</p>
+ <ul><li><a href="https://science.nasa.gov/earth/earth-observatory/the-many-meanders-of-the-jurua-145819/">NASA Earth Observatory: meandros e imagens de 27 de maio de 2019</a></li><li><a href="https://doi.org/10.1038/ngeo2282">Constantine et al.: sedimentos e meandros nos rios amazônicos</a></li><li><a href="https://www.gov.br/icmbio/pt-br/assuntos/unidade-de-conservacao/unidades-de-biomas/amazonia/lista-de-ucs/resex-do-alto-jurua/resex-do-alto-jurua-1/caracteristicas-bioticas-e-abioticas/">ICMBio: características da Reserva Extrativista do Alto Juruá</a></li><li><a href="https://www.ibge.gov.br/cidades-e-estados/am/jurua.html">IBGE: município de Juruá</a></li></ul></div>
+</section>
+</main>
+<footer class="site-footer"><a href="#topo" class="wordmark">JURUÁ<span>.</span></a><p>Reportagem cartográfica · Amazônia ocidental</p><a href="#topo">Voltar ao início ↑</a></footer>
+</body></html>
